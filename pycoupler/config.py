@@ -11,6 +11,7 @@ import re
 from subprocess import (
     CompletedProcess,
     Popen,
+    DEVNULL,
     run as run_subprocess,
 )
 from typing import Any
@@ -215,6 +216,9 @@ class LpjmlConfig(SubConfig):
             "env": os.environ | self.get_runtime_env(ensure_paths=False),
             "capture_output": False,
             "check": True,
+            # passing stdin can interfere with the debugger
+            # see https://discuss.python.org/t/pdb-needs-an-option-to-read-directly-from-the-terminal-instead-of-stdin/97619/16
+            "stdin": DEVNULL
         }
 
         if getattr(self, "model_path", None):
